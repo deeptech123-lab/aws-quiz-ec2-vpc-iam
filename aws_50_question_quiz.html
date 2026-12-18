@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Cloud Fundamentals — 50 Question Quiz</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#edf3fb;--muted:#9fb0c7;--accent:#ff9900;--accent2:#ffd08a;--good:#22c55e;--bad:#fb7185;--line:#2b3b55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#172943 0,#0b1220 45%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}.hero{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#172943,#111b2c);box-shadow:0 18px 55px #0004}
+.eyebrow{color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:680px;margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{font-size:.82rem;padding:6px 11px;border-radius:99px;background:#263751;color:#dce8f8}
+.panel{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:.9rem}.bar{height:8px;background:#263751;border-radius:99px;overflow:hidden;margin:13px 0 20px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ffbf5f);transition:width .25s}
+.category{color:var(--accent2);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.question{font-size:1.25rem;line-height:1.4;margin:9px 0 18px;font-weight:700}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);cursor:pointer;font:inherit;transition:.15s}.option:hover{border-color:var(--accent);transform:translateY(-1px)}.option:disabled{cursor:default;transform:none}.letter{flex:0 0 28px;height:28px;border-radius:8px;background:#2a3b55;display:grid;place-items:center;font-weight:800;color:#ffcf8a}.option.selected{border-color:var(--accent);background:#352b1e}.option.correct{border-color:var(--good);background:#123225}.option.wrong{border-color:var(--bad);background:#351e2a}
+.feedback{display:none;margin-top:15px;padding:14px;border-radius:12px;background:#202e43;color:#dbe7f6;border-left:3px solid var(--accent)}.feedback.show{display:block}.feedback strong{display:block;margin-bottom:4px}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:750;font-size:.95rem;cursor:pointer}.primary{background:var(--accent);color:#17120a}.secondary{background:#263751;color:var(--text)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.hidden{display:none!important}.result{text-align:center}.score{font-size:3.2rem;font-weight:850;color:var(--accent);line-height:1.2}.result h2{margin:8px 0}.muted{color:var(--muted)}.review{margin-top:18px;text-align:left}.review-item{padding:13px 0;border-bottom:1px solid var(--line)}.review-item:last-child{border:0}.review-item b{display:block}.tag{font-size:.75rem;color:var(--muted)}
+.start-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.select{background:#17263c;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px}
+@media(max-width:560px){.wrap{padding:15px 12px 40px}.hero,.panel{padding:18px}.question{font-size:1.1rem}.controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="eyebrow">Cloud fundamentals • Knowledge check</div>
+ <h1>AWS 50-Question Challenge</h1>
+ <p>Test your understanding of AWS Global Infrastructure, EC2, IAM and VPC. Choose one answer per question, get instant explanations, and review your score at the end.</p>
+ <div class="pills"><span class="pill">50 questions</span><span class="pill">4 topics</span><span class="pill">Instant feedback</span><span class="pill">Self-paced</span></div>
+</header>
+<section class="panel" id="start">
+ <h2>Ready to begin?</h2>
+ <p class="muted">The quiz contains a mix of foundational concepts and practical scenarios. There is no time limit. Your progress is kept in this page until you refresh it.</p>
+ <label for="mode" class="muted">Quiz mode</label><br>
+ <select id="mode" class="select"><option value="all">All 50 questions</option><option value="global">AWS Global Infrastructure (10)</option><option value="ec2">Amazon EC2 (15)</option><option value="iam">IAM (12)</option><option value="vpc">Amazon VPC (13)</option></select>
+ <div class="start-actions"><button class="btn primary" id="begin">Start quiz</button></div>
+</section>
+<section class="panel hidden" id="quiz">
+ <div class="topline"><span id="counter">Question 1 of 50</span><span id="scoreLive">Score: 0</span></div>
+ <div class="bar"><div id="progress"></div></div>
+ <div class="category" id="category"></div>
+ <div class="question" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="controls"><button class="btn secondary" id="quit">Exit</button><button class="btn primary" id="next" disabled>Next question</button></div>
+</section>
+<section class="panel hidden result" id="result">
+ <div class="eyebrow">Quiz completed</div><h2>Your result</h2><div class="score" id="finalScore">0/50</div><p id="summary" class="muted"></p>
+ <div class="start-actions" style="justify-content:center"><button class="btn primary" id="retry">Try again</button><button class="btn secondary" id="showReview">Review answers</button></div>
+ <div class="review hidden" id="review"></div>
+</section>
+</div>
+<script>
+const bank = [
+{c:"AWS Global Infrastructure",q:"What is an AWS Region?",o:["A separate geographic area that contains multiple Availability Zones","A single data center","A global network edge location","A subnet inside a VPC"],a:0,e:"An AWS Region is a distinct geographic area. Each Region consists of multiple, isolated Availability Zones."},
+{c:"AWS Global Infrastructure",q:"What is an Availability Zone (AZ)?",o:["A physical server rack","One or more discrete data centers with independent power, networking and connectivity within a Region","A worldwide AWS location","A billing boundary for an AWS account"],a:1,e:"An AZ is made up of one or more discrete data centers designed to be isolated from failures in other AZs."},
+{c:"AWS Global Infrastructure",q:"Which statement about Regions and Availability Zones is correct?",o:["An AZ can belong to multiple Regions","Every Region has exactly one AZ","An AZ belongs to a single Region","Regions are subdivisions of AZs"],a:2,e:"Availability Zones are located within, and belong to, one AWS Region."},
+{c:"AWS Global Infrastructure",q:"Why deploy an application across multiple Availability Zones?",o:["To remove the need for IAM","To improve availability and resilience to an AZ failure","To guarantee zero latency","To make all resources public"],a:1,e:"Multi-AZ architecture helps an application remain available if one AZ experiences an outage."},
+{c:"AWS Global Infrastructure",q:"Which AWS infrastructure component caches content closer to users to reduce latency?",o:["AWS Direct Connect","Availability Zone","Amazon CloudFront edge location","VPC route table"],a:2,e:"CloudFront uses a global network of edge locations to deliver cached content closer to viewers."},
+{c:"AWS Global Infrastructure",q:"What is an AWS Local Zone designed to provide?",o:["A way to run selected AWS services closer to end users in a specific metropolitan area","A replacement for every Region","A private subnet spanning all Regions","A global IAM directory"],a:0,e:"Local Zones extend selected AWS services closer to large population and industry centers for low-latency workloads."},
+{c:"AWS Global Infrastructure",q:"Which statement best describes an AWS Region's relationship to another Region?",o:["All Regions share one physical data center","Regions are designed to be isolated from one another","A Region is a subnet of another Region","A Region can only host one AWS account"],a:1,e:"Regions are separate geographic areas with independent infrastructure, helping support isolation and disaster recovery strategies."},
+{c:"AWS Global Infrastructure",q:"A company needs disaster recovery in a geographically separate area. Which approach best addresses this?",o:["Use a second subnet in the same AZ","Use a second EC2 instance in the same rack","Replicate or back up workloads to another AWS Region","Change the instance security group"],a:2,e:"A separate Region provides geographic separation for disaster recovery. The appropriate replication and recovery design depends on RTO and RPO."},
+{c:"AWS Global Infrastructure",q:"How are Availability Zones connected within a Region?",o:["By high-bandwidth, low-latency networking","Only through the public internet","They have no network connectivity","Through customer VPNs only"],a:0,e:"AZs within a Region are interconnected through high-bandwidth, low-latency networking."},
+{c:"AWS Global Infrastructure",q:"What should you check before choosing an AWS Region for a workload?",o:["Only the Region's name","Service availability, latency, compliance/data residency and cost","Whether it has the most AZs, regardless of requirements","Whether the Region uses public IP addresses"],a:1,e:"Region selection should consider required service availability, user latency, regulatory/data-residency needs and pricing."},
+
+{c:"Amazon EC2",q:"What is Amazon EC2 primarily used for?",o:["Managed relational databases only","Resizing images","Providing resizable virtual servers in the cloud","Managing DNS records only"],a:2,e:"Amazon EC2 provides scalable compute capacity through virtual server instances."},
+{c:"Amazon EC2",q:"Which EC2 pricing option is generally best for a short-lived, interruptible workload that can tolerate termination?",o:["On-Demand Instances","Spot Instances","Dedicated Hosts","Reserved Instances"],a:1,e:"Spot Instances use spare EC2 capacity at discounted prices, but AWS can interrupt them when capacity is needed."},
+{c:"Amazon EC2",q:"Which EC2 purchase option offers flexible pay-as-you-go pricing without a long-term commitment?",o:["On-Demand","Dedicated Host reservation only","Spot with guaranteed capacity","Savings Plan with a fixed commitment"],a:0,e:"On-Demand Instances are billed based on usage without a long-term commitment."},
+{c:"Amazon EC2",q:"What does an EC2 instance type determine?",o:["The AWS account password policy","The VPC CIDR range","The Region's number of AZs","The compute, memory, storage and networking capacity profile"],a:3,e:"Instance types provide different combinations of CPU, memory, storage and network performance."},
+{c:"Amazon EC2",q:"Which EC2 family is generally optimized for compute-intensive workloads?",o:["T family","C family","R family","I family"],a:1,e:"C-family instances are compute optimized and are suited to compute-intensive workloads."},
+{c:"Amazon EC2",q:"Which EC2 family is generally suited to memory-intensive workloads?",o:["R family","C family","T family","Inf family"],a:0,e:"R-family instances are memory optimized for workloads that process large data sets in memory."},
+{c:"Amazon EC2",q:"What is an Amazon Machine Image (AMI)?",o:["A firewall rule","A billing report","A template containing the software configuration used to launch an instance","A public IP address"],a:2,e:"An AMI provides the information needed to launch an EC2 instance, including an OS and optionally preinstalled software."},
+{c:"Amazon EC2",q:"What is the purpose of an EC2 key pair for Linux instances?",o:["To encrypt EBS volumes automatically","To authenticate SSH access using a public/private key pair","To assign a private IP address","To create a VPC"],a:1,e:"The public key is placed on the instance and the private key is used by the user for SSH authentication, subject to the AMI and configuration."},
+{c:"Amazon EC2",q:"An EC2 instance in a public subnet has no internet access. Which item is essential for direct IPv4 internet connectivity?",o:["An attached IAM user","A NAT Gateway in every subnet","A public IPv4 address and a route to an Internet Gateway, with security controls allowing traffic","An EBS snapshot"],a:2,e:"For direct internet connectivity over IPv4, the instance needs a public IPv4 address and a route through an Internet Gateway. Security groups and network ACLs must also permit the traffic."},
+{c:"Amazon EC2",q:"What happens to data on an instance store volume when its EC2 instance is stopped or terminated?",o:["It is automatically copied to S3","It persists like an EBS volume","It is retained for 90 days","It is ephemeral and can be lost"],a:3,e:"Instance store is temporary block storage physically attached to the host. Its data is not persistent across stop, hibernate or termination events."},
+{c:"Amazon EC2",q:"Which storage service provides persistent block storage for EC2 instances?",o:["Amazon EBS","Amazon Route 53","AWS CloudTrail","Amazon CloudFront"],a:0,e:"Amazon Elastic Block Store (EBS) provides persistent block-level storage volumes for EC2."},
+{c:"Amazon EC2",q:"What is an EC2 Auto Scaling group used for?",o:["Managing IAM passwords","Automatically adjusting the number of EC2 instances to meet desired capacity","Creating DNS zones","Encrypting VPC traffic"],a:1,e:"An Auto Scaling group maintains desired capacity and can scale instances based on policies, schedules or health."},
+{c:"Amazon EC2",q:"Which AWS feature can distribute incoming application traffic across multiple EC2 instances?",o:["AWS Budgets","EBS volume","Elastic Load Balancing","AWS Organizations"],a:2,e:"Elastic Load Balancing distributes traffic across registered targets such as EC2 instances."},
+{c:"Amazon EC2",q:"An EC2 instance is in a private subnet and needs outbound IPv4 internet access without accepting unsolicited inbound internet connections. What is commonly used?",o:["Internet Gateway attached directly to the instance","NAT Gateway in a public subnet, with a route from the private subnet","VPC peering","A second private IP address"],a:1,e:"A private subnet can route outbound IPv4 traffic through a NAT Gateway in a public subnet. Return traffic is allowed, but unsolicited inbound connections are not initiated through the NAT Gateway."},
+{c:"Amazon EC2",q:"What is the main purpose of an EBS snapshot?",o:["To create a point-in-time backup of an EBS volume","To assign an Elastic IP","To increase instance vCPU count","To create a security group"],a:0,e:"EBS snapshots are point-in-time backups stored by AWS and can be used to restore or create volumes."},
+
+{c:"AWS IAM",q:"What is AWS IAM used for?",o:["Creating VPC subnets","Controlling authentication and authorization to AWS resources","Managing EC2 CPU utilization","Caching website content"],a:1,e:"IAM manages identities and permissions, controlling who can authenticate and what actions they can perform."},
+{c:"AWS IAM",q:"Which IAM identity is intended to be assumed by a trusted entity and provide temporary credentials?",o:["IAM role","Security group","Route table","EBS volume"],a:0,e:"IAM roles provide temporary credentials to trusted users, applications, services or external identities."},
+{c:"AWS IAM",q:"What is the principle of least privilege?",o:["Give every user administrator access","Allow access only to the permissions required to perform the task","Use one shared root account","Disable all logging"],a:1,e:"Least privilege limits permissions to only what is necessary, reducing accidental and malicious impact."},
+{c:"AWS IAM",q:"Which IAM policy type is attached directly to a user, group or role?",o:["Resource-based policy only","Network ACL","Identity-based policy","Route policy"],a:2,e:"Identity-based policies are attached to IAM identities and define what those identities can do."},
+{c:"AWS IAM",q:"A workload running on EC2 needs permission to read objects from a specific S3 bucket. What is the recommended approach?",o:["Store the root user's access keys on the instance","Create an IAM role with least-privilege S3 permissions and attach it to the instance","Make the bucket public","Use a personal IAM user's long-term access key"],a:1,e:"An EC2 instance profile can provide temporary role credentials to the workload without embedding long-term access keys."},
+{c:"AWS IAM",q:"What is the AWS account root user?",o:["A user created automatically inside every VPC","A default EC2 login","The identity created when the AWS account is established, with full account access","An IAM group"],a:2,e:"The root user is the original account identity and has unrestricted access to account resources. It should be protected and used sparingly."},
+{c:"AWS IAM",q:"Which practice is recommended for protecting the AWS account root user?",o:["Enable MFA and avoid using it for everyday tasks","Share its credentials with administrators","Create access keys for all applications","Use it for routine deployments"],a:0,e:"Enable MFA, protect the credentials and avoid using root for daily administrative or application tasks."},
+{c:"AWS IAM",q:"What does an IAM policy's Effect field specify?",o:["The AWS Region","Whether the statement allows or denies an action","The instance type","The user's password length"],a:1,e:"The Effect element is Allow or Deny and determines the permission effect of a policy statement."},
+{c:"AWS IAM",q:"If an applicable IAM policy explicitly denies an action, what is the usual authorization result?",o:["The explicit deny overrides an allow","The allow always wins","The action is allowed if the user is an administrator","AWS retries until it succeeds"],a:0,e:"An explicit Deny takes precedence over an Allow in policy evaluation."},
+{c:"AWS IAM",q:"What is an IAM group?",o:["A collection of EC2 instances","A way to group IAM users so permissions can be managed together","A collection of VPCs","A type of security group"],a:1,e:"IAM groups make it easier to assign common permissions to multiple IAM users. Roles are not members of groups."},
+{c:"AWS IAM",q:"What is the purpose of an IAM trust policy?",o:["To define which principals can assume a role","To define the EC2 instance size","To configure subnet routes","To encrypt an EBS snapshot"],a:0,e:"A role's trust policy specifies which principals are allowed to assume that role."},
+{c:"AWS IAM",q:"Which credential type should an application on AWS prefer when accessing another AWS service?",o:["Hard-coded root access keys","Temporary credentials obtained through an IAM role","A developer's personal password","An unencrypted key stored in source control"],a:1,e:"IAM roles provide temporary credentials and avoid embedding long-term credentials in application code."},
+
+{c:"Amazon VPC",q:"What is an Amazon VPC?",o:["A logically isolated virtual network in AWS","A managed database","A global content delivery network","A physical data center"],a:0,e:"A VPC is a logically isolated virtual network where you define IP ranges, subnets, routing and network controls."},
+{c:"Amazon VPC",q:"What does a VPC CIDR block define?",o:["The EC2 instance family","The range of private IP addresses available within the VPC","The IAM password policy","The number of AWS accounts"],a:1,e:"A VPC CIDR block defines its IPv4 or IPv6 address range. Subnet CIDRs are allocated from the VPC range."},
+{c:"Amazon VPC",q:"In the IPv4 CIDR block 10.0.1.0/24, how many bits are used for the network prefix?",o:["8","16","24","32"],a:2,e:"The /24 prefix means 24 of the 32 IPv4 bits identify the network portion; 8 bits remain for host addresses."},
+{c:"Amazon VPC",q:"Which component enables communication between a VPC and the public internet for IPv4 when routes and public addressing are configured?",o:["NAT Gateway","Internet Gateway","Network ACL","VPC endpoint"],a:1,e:"An Internet Gateway is the VPC component that provides a target for routes to and from the public internet."},
+{c:"Amazon VPC",q:"What makes a subnet a public subnet in the usual IPv4 design?",o:["It has a route to an Internet Gateway","It has a route to a NAT Gateway only","It contains an RDS database","It uses the smallest CIDR block"],a:0,e:"A subnet is considered public when its route table has a route to an Internet Gateway. Instances also need public addressing and suitable security rules for direct internet access."},
+{c:"Amazon VPC",q:"What is the main purpose of a NAT Gateway?",o:["Allow private subnet resources to initiate outbound IPv4 connections to external destinations","Accept unsolicited inbound internet connections to private instances","Replace IAM roles","Connect two AWS Regions privately"],a:0,e:"A NAT Gateway enables resources in private subnets to initiate outbound IPv4 connections while preventing unsolicited inbound connections."},
+{c:"Amazon VPC",q:"Where should a public NAT Gateway normally be deployed?",o:["In a public subnet with a route to an Internet Gateway","In an isolated subnet without routes","Inside an IAM group","In a different AWS account only"],a:0,e:"A public NAT Gateway is placed in a public subnet and uses an Elastic IP address. Its subnet needs a route to an Internet Gateway."},
+{c:"Amazon VPC",q:"What is a route table used for?",o:["Storing database records","Determining where network traffic is directed","Managing IAM users","Monitoring EC2 CPU"],a:1,e:"Route tables contain routes that determine the next hop for traffic leaving a subnet or gateway."},
+{c:"Amazon VPC",q:"Which statement correctly compares security groups and network ACLs?",o:["Both are stateless","Security groups are stateful; network ACLs are stateless","Security groups are stateless; network ACLs are stateful","Neither can filter traffic"],a:1,e:"Security groups are stateful and associated with network interfaces/resources. Network ACLs are stateless and operate at the subnet level."},
+{c:"Amazon VPC",q:"A security group allows inbound TCP 443 to an EC2 instance. What happens to response traffic for an allowed connection?",o:["It must always be separately allowed by an outbound rule","Security groups automatically allow return traffic for permitted connections","It is blocked because security groups are stateless","It bypasses the VPC"],a:1,e:"Security groups are stateful, so response traffic for an allowed connection is automatically permitted."},
+{c:"Amazon VPC",q:"What is the purpose of VPC peering?",o:["To connect two VPCs privately using AWS networking","To connect an EC2 instance to an EBS volume","To make a subnet public","To share IAM passwords"],a:0,e:"VPC peering provides private connectivity between two VPCs. It is not transitive, and overlapping IPv4 CIDR blocks are not supported."},
+{c:"Amazon VPC",q:"Which VPC feature provides private connectivity from a VPC to supported AWS services without requiring an Internet Gateway or NAT Gateway?",o:["VPC endpoint","Elastic IP","Internet Gateway","Public subnet"],a:0,e:"VPC endpoints enable private connections to supported AWS services. Gateway endpoints support S3 and DynamoDB; interface endpoints use AWS PrivateLink."},
+{c:"Amazon VPC",q:"What is the key difference between a subnet and a VPC?",o:["A subnet is a smaller IP range within a VPC and exists in one Availability Zone","A VPC exists inside a subnet","A subnet always spans multiple Regions","They are the same resource"],a:0,e:"A subnet is a segment of a VPC's IP address range and is associated with one Availability Zone."}
+];
+
+let questions=[], index=0, score=0, answers=[];
+const $=id=>document.getElementById(id);
+function begin(){
+ const mode=$("mode").value;
+ questions=mode==="all"?bank:bank.filter(x=>({global:"AWS Global Infrastructure",ec2:"Amazon EC2",iam:"AWS IAM",vpc:"Amazon VPC"}[mode]===x.c));
+ index=0;score=0;answers=[];$("start").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();
+}
+function render(){
+ const q=questions[index];$("counter").textContent=`Question ${index+1} of ${questions.length}`;$("scoreLive").textContent=`Score: ${score}`;$("progress").style.width=`${index/questions.length*100}%`;$("category").textContent=q.c;$("question").textContent=q.q;$("options").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"See results":"Next question";
+ q.o.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;b.onclick=()=>choose(i);$("options").appendChild(b)});
+}
+function choose(choice){
+ const q=questions[index];const correct=choice===q.a;if(correct)score++;answers[index]={choice,correct};
+ [...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
+ $("feedback").classList.add("show");$("feedback").innerHTML=`<strong>${correct?"That's right!":"Not quite."}</strong>`;const p=document.createElement("span");p.textContent=q.e;$("feedback").appendChild(p);
+ $("scoreLive").textContent=`Score: ${score}`;$("next").disabled=false;
+}
+function next(){if(index<questions.length-1){index++;render()}else finish()}
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=`${score}/${questions.length}`;
+ const pct=Math.round(score/questions.length*100);$("summary").textContent=pct>=85?"Excellent work — you have a strong grasp of these AWS fundamentals.":pct>=65?"Good effort. Review the explanations for the topics you missed and try again.":"A useful first attempt. Revisit the fundamentals and take the quiz again to strengthen your understanding.";
+ $("progress").style.width="100%";
+}
+function review(){
+ const box=$("review");box.classList.toggle("hidden");$("showReview").textContent=box.classList.contains("hidden")?"Review answers":"Hide review";
+ if(!box.dataset.ready){questions.forEach((q,i)=>{const a=answers[i];const div=document.createElement("div");div.className="review-item";const title=document.createElement("b");title.textContent=`${i+1}. ${q.q}`;const status=document.createElement("span");status.className="tag";status.textContent=a.correct?"Correct":"Incorrect";const detail=document.createElement("p");detail.className="muted";detail.textContent=`Your answer: ${q.o[a.choice]} | Correct answer: ${q.o[q.a]}. ${q.e}`;div.append(title,status,detail);box.appendChild(div)});box.dataset.ready="1"}
+}
+$("begin").onclick=begin;$("next").onclick=next;$("quit").onclick=()=>{if(confirm("Exit this attempt? Your progress will be lost.")){$("quiz").classList.add("hidden");$("start").classList.remove("hidden")}};
+$("retry").onclick=()=>{$("result").classList.add("hidden");$("start").classList.remove("hidden");$("review").innerHTML="";$("review").classList.add("hidden");$("review").dataset.ready=""};
+$("showReview").onclick=review;
+</script>
+</body>
+</html>
